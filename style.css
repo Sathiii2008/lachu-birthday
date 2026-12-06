@@ -1,0 +1,668 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #e8d9ff, #fff0f5);
+    color: #923d76;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 65px 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fade 0.8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 45px);
+    color: #d64189;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin: 15px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.btn {
+    background: linear-gradient(45deg, #e94f91, #a75cbd);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    margin-top: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #d99cbd;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.06);
+}
+
+.hidden {
+    display: none;
+}
+
+/* PAGE 1 MAILBOX */
+
+.envelope-container {
+    width: 280px;
+    height: 190px;
+    margin: 80px auto 30px;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: #e95d9c;
+    border-radius: 8px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 165px;
+    left: 5%;
+    top: 10px;
+    background: #fffaf2;
+    border-radius: 8px;
+    padding: 18px 12px;
+    z-index: 2;
+    font-size: 13px;
+    line-height: 1.7;
+    transition: 1s;
+}
+
+.letter h3 {
+    margin-bottom: 10px;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #f45e9d;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: 0.8s;
+    z-index: 4;
+}
+
+.front {
+    position: absolute;
+    inset: 0;
+    background: #ff91bb;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    border-radius: 8px;
+}
+
+.seal {
+    position: absolute;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-size: 35px;
+    color: white;
+}
+
+.envelope-container.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-container.open .letter {
+    transform: translateY(-145px);
+    height: 245px;
+    z-index: 6;
+}
+
+.envelope-container.open .seal {
+    opacity: 0;
+}
+
+#letterHint {
+    margin-top: 20px;
+}
+
+/* PAGE 2 BALLOONS */
+
+.balloon-area {
+    display: grid;
+    grid-template-columns: repeat(2, 120px);
+    gap: 45px 35px;
+    justify-content: center;
+    margin: 50px 0 30px;
+}
+
+.balloon {
+    width: 105px;
+    height: 135px;
+    border: none;
+    border-radius: 50% 50% 48% 48%;
+    position: relative;
+    cursor: pointer;
+    box-shadow:
+        inset -12px -12px 18px #0003,
+        inset 10px 8px 15px #ffffff80,
+        0 12px 20px #0002;
+    transition: transform 0.3s;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 65px;
+    background: #ffffff70;
+    border-radius: 50%;
+    top: 17px;
+    left: 18px;
+    transform: rotate(25deg);
+    filter: blur(3px);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 43px;
+    width: 18px;
+    height: 16px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.balloon-item {
+    position: relative;
+}
+
+.balloon-item::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 65px;
+    background: #9b7890;
+    top: 135px;
+    left: 50%;
+}
+
+.pink {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fff0f7,
+        #ff80b5 35%,
+        #d71970 100%
+    );
+}
+
+.purple {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fff0ff,
+        #c78aff 35%,
+        #7928bd 100%
+    );
+}
+
+.blue {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #effaff,
+        #75caff 35%,
+        #1675c9 100%
+    );
+}
+
+.yellow {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fffde5,
+        #ffe17a 35%,
+        #e5a400 100%
+    );
+}
+
+.balloon:hover {
+    transform: translateY(-12px) rotate(5deg);
+}
+/* REAL BALLOON POP EFFECT */
+
+.balloon.pop {
+    animation: balloonBurst 0.25s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes balloonBurst {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+#finalWords {
+    color: #f3eff1;
+    font-size: 26px;
+    margin-top: 15px;
+}
+
+/* FINAL WISH WHITE NEON GLOW */
+
+.final-wish {
+    color: #fff;
+    font-size: 35px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.6;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px #fff,
+        0 0 40px #aaa,
+        0 0 60px #fff;
+
+    animation: finalGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes finalGlow {
+    from {
+        text-shadow:
+            0 0 5px #fff,
+            0 0 10px #aaa,
+            0 0 20px #fff;
+    }
+
+    to {
+        text-shadow:
+            0 0 15px #fff,
+            0 0 30px #fff,
+            0 0 50px #ccc,
+            0 0 70px #fff;
+    }
+}
+
+/* PAGE 3 PHOTO */
+
+.photo-frame {
+    width: min(280px, 85vw);
+    padding: 10px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #d79bbb;
+    margin: 20px auto;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.wish {
+    max-width: 600px;
+    padding: 25px;
+    background: #ffffffbd;
+    border-radius: 22px;
+    line-height: 2;
+    font-size: 16px;
+    box-shadow: 0 5px 20px #e4bad2;
+}
+
+/* PAGE 4 SONG */
+
+.music-card {
+    width: min(340px, 90vw);
+    padding: 30px 20px;
+    background: #ffffffc9;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #d9a6c7;
+    margin: 30px auto;
+}
+
+.record {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle, #6c3c70 0 3px, #302033 4px 7px
+    );
+    margin: auto;
+    display: grid;
+    place-items: center;
+    font-size: 50px;
+    color: white;
+}
+
+.record.playing {
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.last-wish {
+    color: #d64189;
+    font-size: 32px;
+    line-height: 1.5;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 400px) {
+    .balloon-area {
+        gap: 35px 20px;
+    }
+
+    .balloon {
+        width: 85px;
+        height: 110px;
+        font-size: 55px;
+    }
+}
+.word {
+    font-size: 25px;
+    font-weight: 900;
+    color: #fab907;
+    margin-top: 15px;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #ffffff,
+        0 0 20px #ff69b4,
+        0 0 40px #ff1493,
+        0 0 60px #ff1493;
+
+    animation: whiteGlow 1.0s ease-in-out infinite alternate;
+}
+
+@keyframes whiteGlow {
+    from {
+        text-shadow:
+            0 0 5px #ffffff,
+            0 0 15px #ffffff,
+            0 0 25px #ff69b4;
+    }
+
+    to {
+        text-shadow:
+            0 0 08px #ffffff,
+            0 0 23px #ffffff,
+            0 0 43px #ff1493,
+            0 0 63px #ff1493;
+    }
+}
+
+/* BLACK & WHITE LUXURY THEME */
+
+body {
+    background: linear-gradient(135deg, #000000, #181818, #303030);
+    color: #ffffff;
+}
+
+h1, h2, h3 {
+    color: #ffffff;
+}
+
+.btn {
+    background: linear-gradient(45deg, #ffffff, #bdbdbd);
+    color: #000000;
+    border: 2px solid white;
+    box-shadow: 0 5px 20px #ffffff40;
+}
+
+.btn:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+.back {
+    background: #333333;
+}
+
+.flap {
+    background: #777777;
+}
+
+.front {
+    background: #222222;
+}
+
+.letter {
+    background: #f5f5f5;
+    color: #111111;
+}
+
+.seal {
+    color: white;
+}
+
+.pink {
+    background: radial-gradient(circle at 30% 25%, #ffffff, #888888, #222222);
+}
+
+.purple {
+    background: radial-gradient(circle at 30% 25%, #ffffff, #aaaaaa, #333333);
+}
+
+.blue {
+    background: radial-gradient(circle at 30% 25%, #ffffff, #777777, #111111);
+}
+
+.yellow {
+    background: radial-gradient(circle at 30% 25%, #ffffff, #cccccc, #555555);
+}
+
+.word {
+    color: #ffffff;
+    text-shadow: 0 0 10px white, 0 0 25px white, 0 0 45px #cccccc;
+}
+
+.photo-frame {
+    background: #ffffff;
+    box-shadow: 0 8px 30px #ffffff40;
+}
+
+.wish, .music-card {
+    background: #222222;
+    color: #ffffff;
+    border: 1px solid #777777;
+}
+
+.record {
+    background: repeating-radial-gradient(circle, #ffffff 0 3px, #222222 4px 7px);
+    color: white;
+}
+
+.last-wish {
+    color: white;
+}
+
+/* PREMIUM WHITE & GOLD ENVELOPE */
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: #fff !important;
+    border: 3px solid #c49a42;
+    border-radius: 10px;
+}
+
+/* WHITE PAPER */
+.letter {
+    background: #fff !important;
+    color: #111 !important;
+    border: 1px solid #e5d5ae;
+    box-shadow: 0 5px 20px #0003;
+}
+
+.letter h3 {
+    color: #b8860b;
+}
+
+/* TOP TRIANGULAR FLAP */
+.flap {
+    background: #fff !important;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    filter:
+        drop-shadow(0 1px 2px #b8860b)
+        drop-shadow(0 0 1px #d4af37);
+}
+
+/* ENVELOPE FRONT */
+.front {
+    background: #fff !important;
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    filter:
+        drop-shadow(0 0 2px #b8860b)
+        drop-shadow(0 0 1px #d4af37);
+}
+
+/* FULL OUTER GOLD BORDER */
+.envelope {
+    position: relative;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid #c49a42;
+    border-radius: 10px;
+    pointer-events: none;
+    z-index: 7;
+}
+
+/* GOLD HEART */
+.seal {
+    color: #ff300c;
+    text-shadow: 0 0 7px #d4af37;
+}
+
+/* RESTORE ORIGINAL BALLOON COLOURS */
+
+.balloon.pink,
+.pink {
+    background: radial-gradient(circle at 30% 25%, #ffb6d9, #ff1493, #c60062) !important;
+}
+
+.balloon.purple,
+.purple {
+    background: radial-gradient(circle at 30% 25%, #e0b0ff, #9932cc, #5b087a) !important;
+}
+
+.balloon.blue,
+.blue {
+    background: radial-gradient(circle at 30% 25%, #b3e5ff, #2196f3, #064b9b) !important;
+}
+
+.balloon.yellow,
+.yellow {
+    background: radial-gradient(circle at 30% 25%, #fff6a5, #ffcc00, #d18b00) !important;
+}
+
+.photo-frame {
+    width: 280px;
+    height: 350px;
+    margin: 25px auto;
+    border: 4px solid #d4af37;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 20px #d4af3760;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.music-card {
+    background: #111;
+    border: 2px solid #d4af37;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px auto;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 20px #d4af3740;
+}
+
+.music-card h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.music-card audio {
+    width: 100%;
+}
+
+.music-card p {
+    color: #d4af37;
+    margin-top: 15px;
+}
