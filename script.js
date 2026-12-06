@@ -60,7 +60,7 @@ balloons.forEach(balloon => {
         if (poppedCount === 4) {
 
             finalWords.innerHTML =
-                "HAPPY BIRTHDAY<br>MY DEAR LACHU ❤️";
+                "HAPPY BIRTHDAY MY DEAR LACHU ❤️";
 
             next2.classList.remove("hidden");
 
