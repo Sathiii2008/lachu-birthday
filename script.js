@@ -21,7 +21,7 @@ const letterHint = document.getElementById("letterHint");
 envelope.addEventListener("click", () => {
     envelope.classList.add("open");
 
-    letterHint.innerText = "இப்படிக்கு உன் செல்ல மகள் திலகா  ❤️";
+    letterHint.innerText = "PRODUSED BY THILAGA 🤗🩶🪽";
 
     setTimeout(() => {
         next1.classList.remove("hidden");
@@ -60,7 +60,7 @@ balloons.forEach(balloon => {
         if (poppedCount === 4) {
 
             finalWords.innerHTML =
-                "HAPPY BIRTHDAY MY DEAR LACHU ❤️";
+                "HAPPY BIRTHDAY MY DEAR LACHU 🩶";
 
             next2.classList.remove("hidden");
 
@@ -149,7 +149,7 @@ function createHearts(count = 1) {
 
         heart.className = "heart";
 
-        const symbols = ["❤️", "💕", "💗", "🌸", "💖"];
+        const symbols = ["💜", "🩶", "🩷", "💚", "🩵"];
 
         heart.innerText =
             symbols[Math.floor(Math.random() * symbols.length)];
